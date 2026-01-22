@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tailwind CSS 筆記庫</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-gray-50 to-gray-100 min-h-screen p-6 md:p-12">
+    <div class="max-w-6xl mx-auto">
+        <!-- 標題 -->
+        <header class="text-center mb-12">
+            <h1 class="text-5xl font-bold text-gray-900 mb-4">Tailwind CSS 筆記庫</h1>
+            <p class="text-xl text-gray-600">整理 Tailwind CSS 的各種功能與應用範例</p>
+        </header>
+
+        <!-- Topic 列表 -->
+        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Aspect Ratio -->
+            <a href="aspect-ratio.html" class="group bg-white rounded-lg shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-200 hover:border-blue-400">
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-blue-400 to-purple-500 rounded-lg flex items-center justify-center text-white font-bold text-xl group-hover:scale-110 transition-transform">
+                            AR
+                        </div>
+                        <svg class="w-6 h-6 text-gray-400 group-hover:text-blue-500 group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-xl font-bold text-gray-800 mb-2 group-hover:text-blue-600 transition-colors">Aspect Ratio</h2>
+                    <p class="text-gray-600 text-sm">學習如何使用 aspect-ratio 類別來控制元素的寬高比，包含基本用法、自訂比例、響應式設計等。</p>
+                </div>
+            </a>
+
+            <!-- Isolation -->
+            <a href="isolation.html" class="group bg-white rounded-lg shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-200 hover:border-indigo-400">
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-indigo-400 to-purple-500 rounded-lg flex items-center justify-center text-white font-bold text-xl group-hover:scale-110 transition-transform">
+                            IS
+                        </div>
+                        <svg class="w-6 h-6 text-gray-400 group-hover:text-indigo-500 group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-xl font-bold text-gray-800 mb-2 group-hover:text-indigo-600 transition-colors">Isolation</h2>
+                    <p class="text-gray-600 text-sm">學習如何使用 isolation 類別來控制元素的堆疊上下文，避免 z-index 衝突，適用於 Modal、Dropdown、Tooltip 等組件。</p>
+                </div>
+            </a>
+
+            <!-- 預留位置：未來可以新增更多 topic -->
+            <!-- 
+            <a href="flexbox.html" class="group bg-white rounded-lg shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-200 hover:border-green-400">
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-green-400 to-teal-500 rounded-lg flex items-center justify-center text-white font-bold text-xl group-hover:scale-110 transition-transform">
+                            FB
+                        </div>
+                        <svg class="w-6 h-6 text-gray-400 group-hover:text-green-500 group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-xl font-bold text-gray-800 mb-2 group-hover:text-green-600 transition-colors">Flexbox</h2>
+                    <p class="text-gray-600 text-sm">學習 Tailwind CSS 的 Flexbox 工具類別...</p>
+                </div>
+            </a>
+            -->
+        </section>
+
+        <!-- 說明區塊 -->
+        <section class="mt-12 bg-white rounded-lg shadow-md p-6">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">關於此筆記庫</h2>
+            <p class="text-gray-600 mb-4">
+                這是一個 Tailwind CSS 的學習筆記庫，每個主題都有詳細的範例和說明。點擊上方的卡片即可進入對應的主題頁面。
+            </p>
+            <div class="flex items-center text-sm text-gray-500">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                參考資料：<a href="https://tailwindcss.com/docs" target="_blank" class="text-blue-600 hover:underline ml-1">Tailwind CSS 官方文檔</a>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tailwind CSS Aspect Ratio 筆記</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 p-6 md:p-12">
+    <div class="max-w-6xl mx-auto space-y-12">
+        <!-- 返回首頁按鈕 -->
+        <div class="mb-4">
+            <a href="index.html" class="inline-flex items-center text-blue-600 hover:text-blue-800 transition-colors">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                </svg>
+                返回首頁
+            </a>
+        </div>
+
+        <!-- 標題 -->
+        <header class="text-center">
+            <h1 class="text-4xl font-bold text-gray-900 mb-2">Tailwind CSS Aspect Ratio 筆記</h1>
+            <p class="text-gray-600">參考：<a href="https://tailwindcss.com/docs/aspect-ratio" target="_blank" class="text-blue-600 hover:underline">官方文檔</a></p>
+        </header>
+
+        <!-- 基本用法 -->
+        <section class="bg-white rounded-lg shadow-md p-6">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">基本用法</h2>
+            <div class="space-y-6">
+                <!-- aspect-square -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-2">aspect-square (1:1)</h3>
+                    <div class="aspect-square w-full max-w-xs bg-gradient-to-br from-blue-400 to-purple-500 rounded-lg flex items-center justify-center text-white font-bold">
+                        正方形
+                    </div>
+                    <code class="block mt-2 text-sm bg-gray-100 p-2 rounded">aspect-square</code>
+                </div>
+
+                <!-- aspect-video -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-2">aspect-video (16:9)</h3>
+                    <div class="aspect-video w-full max-w-2xl bg-gradient-to-r from-green-400 to-blue-500 rounded-lg flex items-center justify-center text-white font-bold">
+                        16:9 影片比例
+                    </div>
+                    <code class="block mt-2 text-sm bg-gray-100 p-2 rounded">aspect-video</code>
+                </div>
+
+                <!-- aspect-3/2 -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-2">aspect-3/2 (3:2)</h3>
+                    <div class="aspect-3/2 w-full max-w-md bg-gradient-to-br from-pink-400 to-red-500 rounded-lg flex items-center justify-center text-white font-bold">
+                        3:2 比例
+                    </div>
+                    <code class="block mt-2 text-sm bg-gray-100 p-2 rounded">aspect-3/2</code>
+                </div>
+
+                <!-- aspect-4/3 -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-2">aspect-4/3 (4:3)</h3>
+                    <div class="aspect-4/3 w-full max-w-md bg-gradient-to-br from-yellow-400 to-orange-500 rounded-lg flex items-center justify-center text-white font-bold">
+                        4:3 比例
+                    </div>
+                    <code class="block mt-2 text-sm bg-gray-100 p-2 rounded">aspect-4/3</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- 自訂比例值 -->
+        <section class="bg-white rounded-lg shadow-md p-6">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">自訂比例值 (Custom Values)</h2>
+            <p class="text-gray-600 mb-4">使用 <code class="bg-gray-100 px-2 py-1 rounded">aspect-[value]</code> 語法可以設定任意比例</p>
+            <div class="space-y-6">
+                <!-- aspect-[21/9] -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-2">aspect-[21/9] (超寬螢幕)</h3>
+                    <div class="aspect-[21/9] w-full max-w-3xl bg-gradient-to-r from-indigo-500 to-purple-600 rounded-lg flex items-center justify-center text-white font-bold">
+                        21:9 超寬比例
+                    </div>
+                    <code class="block mt-2 text-sm bg-gray-100 p-2 rounded">aspect-[21/9]</code>
+                </div>
+
+                <!-- aspect-[9/16] -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-2">aspect-[9/16] (手機直式)</h3>
+                    <div class="aspect-[9/16] w-full max-w-xs bg-gradient-to-b from-teal-400 to-cyan-500 rounded-lg flex items-center justify-center text-white font-bold">
+                        9:16 手機比例
+                    </div>
+                    <code class="block mt-2 text-sm bg-gray-100 p-2 rounded">aspect-[9/16]</code>
+                </div>
+
+                <!-- aspect-[2/1] -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-2">aspect-[2/1] (橫幅)</h3>
+                    <div class="aspect-[2/1] w-full max-w-2xl bg-gradient-to-r from-rose-400 to-pink-500 rounded-lg flex items-center justify-center text-white font-bold">
+                        2:1 橫幅比例
+                    </div>
+                    <code class="block mt-2 text-sm bg-gray-100 p-2 rounded">aspect-[2/1]</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- 實際應用：圖片卡片 -->
+        <section class="bg-white rounded-lg shadow-md p-6">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">實際應用：圖片卡片</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="border rounded-lg overflow-hidden shadow-sm hover:shadow-lg transition-shadow">
+                    <div class="aspect-video bg-gradient-to-br from-blue-300 to-blue-600"></div>
+                    <div class="p-4">
+                        <h3 class="font-semibold">卡片標題</h3>
+                        <p class="text-sm text-gray-600 mt-1">使用 aspect-video 保持圖片比例</p>
+                    </div>
+                </div>
+                <div class="border rounded-lg overflow-hidden shadow-sm hover:shadow-lg transition-shadow">
+                    <div class="aspect-square bg-gradient-to-br from-green-300 to-green-600"></div>
+                    <div class="p-4">
+                        <h3 class="font-semibold">正方形卡片</h3>
+                        <p class="text-sm text-gray-600 mt-1">使用 aspect-square 保持正方形</p>
+                    </div>
+                </div>
+                <div class="border rounded-lg overflow-hidden shadow-sm hover:shadow-lg transition-shadow">
+                    <div class="aspect-[4/3] bg-gradient-to-br from-purple-300 to-purple-600"></div>
+                    <div class="p-4">
+                        <h3 class="font-semibold">4:3 卡片</h3>
+                        <p class="text-sm text-gray-600 mt-1">使用 aspect-[4/3] 自訂比例</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 響應式設計 -->
+        <section class="bg-white rounded-lg shadow-md p-6">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">響應式設計</h2>
+            <p class="text-gray-600 mb-4">在不同螢幕尺寸下使用不同的比例</p>
+            <div class="space-y-4">
+                <div>
+                    <h3 class="text-lg font-semibold mb-2">手機 16:9，桌面 1:1</h3>
+                    <div class="aspect-video md:aspect-square w-full max-w-md bg-gradient-to-br from-amber-300 to-orange-500 rounded-lg flex items-center justify-center text-white font-bold">
+                        響應式比例
+                    </div>
+                    <code class="block mt-2 text-sm bg-gray-100 p-2 rounded">aspect-video md:aspect-square</code>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-2">手機 4:3，平板 16:9，桌面 21:9</h3>
+                    <div class="aspect-[4/3] md:aspect-video lg:aspect-[21/9] w-full max-w-4xl bg-gradient-to-r from-violet-400 to-fuchsia-500 rounded-lg flex items-center justify-center text-white font-bold">
+                        多層響應式
+                    </div>
+                    <code class="block mt-2 text-sm bg-gray-100 p-2 rounded">aspect-[4/3] md:aspect-video lg:aspect-[21/9]</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- 與 object-fit 結合 -->
+        <section class="bg-white rounded-lg shadow-md p-6">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">與 object-fit 結合使用</h2>
+            <p class="text-gray-600 mb-4">搭配 object-cover、object-contain 等類別處理圖片填充</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <h3 class="text-lg font-semibold mb-2">object-cover (填滿並裁切)</h3>
+                    <div class="aspect-video w-full max-w-md rounded-lg overflow-hidden border">
+                        <div class="w-full h-full bg-gradient-to-br from-blue-400 via-purple-500 to-pink-500"></div>
+                    </div>
+                    <code class="block mt-2 text-sm bg-gray-100 p-2 rounded">aspect-video + object-cover</code>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-2">object-contain (完整顯示)</h3>
+                    <div class="aspect-square w-full max-w-md rounded-lg overflow-hidden border bg-gray-100 flex items-center justify-center">
+                        <div class="w-3/4 h-3/4 bg-gradient-to-br from-green-400 to-teal-500 rounded"></div>
+                    </div>
+                    <code class="block mt-2 text-sm bg-gray-100 p-2 rounded">aspect-square + object-contain</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- 重點整理 -->
+        <section class="bg-blue-50 rounded-lg shadow-md p-6">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">重點整理</h2>
+            <ul class="space-y-2 text-gray-700">
+                <li class="flex items-start">
+                    <span class="text-blue-500 mr-2">•</span>
+                    <span><strong>基本類別：</strong> <code class="bg-white px-2 py-1 rounded">aspect-square</code>、<code class="bg-white px-2 py-1 rounded">aspect-video</code>、<code class="bg-white px-2 py-1 rounded">aspect-3/2</code>、<code class="bg-white px-2 py-1 rounded">aspect-4/3</code></span>
+                </li>
+                <li class="flex items-start">
+                    <span class="text-blue-500 mr-2">•</span>
+                    <span><strong>自訂值：</strong> 使用 <code class="bg-white px-2 py-1 rounded">aspect-[width/height]</code> 語法，例如 <code class="bg-white px-2 py-1 rounded">aspect-[21/9]</code></span>
+                </li>
+                <li class="flex items-start">
+                    <span class="text-blue-500 mr-2">•</span>
+                    <span><strong>響應式：</strong> 使用 breakpoint 前綴，例如 <code class="bg-white px-2 py-1 rounded">md:aspect-square</code>、<code class="bg-white px-2 py-1 rounded">lg:aspect-video</code></span>
+                </li>
+                <li class="flex items-start">
+                    <span class="text-blue-500 mr-2">•</span>
+                    <span><strong>搭配使用：</strong> 常與 <code class="bg-white px-2 py-1 rounded">object-cover</code>、<code class="bg-white px-2 py-1 rounded">object-contain</code> 一起使用處理圖片</span>
+                </li>
+                <li class="flex items-start">
+                    <span class="text-blue-500 mr-2">•</span>
+                    <span><strong>適用場景：</strong> 圖片卡片、影片嵌入、產品展示、響應式圖片布局</span>
+                </li>
+            </ul>
+        </section>
+    </div>
+</body>
+</html>

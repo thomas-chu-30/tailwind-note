@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tailwind CSS Isolation 筆記</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 p-6 md:p-12">
+    <div class="max-w-6xl mx-auto space-y-12">
+        <!-- 返回首頁按鈕 -->
+        <div class="mb-4">
+            <a href="index.html" class="inline-flex items-center text-blue-600 hover:text-blue-800 transition-colors">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                </svg>
+                返回首頁
+            </a>
+        </div>
+
+        <!-- 標題 -->
+        <header class="text-center">
+            <h1 class="text-4xl font-bold text-gray-900 mb-2">Tailwind CSS Isolation 筆記</h1>
+            <p class="text-gray-600">參考：<a href="https://tailwindcss.com/docs/isolation" target="_blank" class="text-blue-600 hover:underline">官方文檔</a></p>
+        </header>
+
+        <!-- 什麼是 Isolation -->
+        <section class="bg-white rounded-lg shadow-md p-6">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">什麼是 Isolation？</h2>
+            <p class="text-gray-700 mb-4">
+                <code class="bg-gray-100 px-2 py-1 rounded">isolation</code> CSS 屬性用於控制元素是否應該明確創建一個新的<strong>堆疊上下文（stacking context）</strong>。
+            </p>
+            <p class="text-gray-700 mb-4">
+                當元素設置 <code class="bg-gray-100 px-2 py-1 rounded">isolation: isolate</code> 時，它會創建一個新的堆疊上下文，這意味著該元素及其子元素的 z-index 值只會在該上下文內有效，不會影響到外部的堆疊順序。
+            </p>
+            <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded">
+                <p class="text-blue-800">
+                    <strong>💡 使用場景：</strong> 當你需要確保某個元素（如 modal、dropdown、tooltip）的層疊順序獨立於其他元素時，使用 <code class="bg-white px-2 py-1 rounded">isolate</code> 可以避免 z-index 衝突。
+                </p>
+            </div>
+        </section>
+
+        <!-- 基本用法 -->
+        <section class="bg-white rounded-lg shadow-md p-6">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">基本用法</h2>
+            <div class="space-y-8">
+                <!-- isolate -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-2">isolate - 創建新的堆疊上下文</h3>
+                    <p class="text-gray-600 mb-3">外部元素的 z-index 無法影響 isolate 元素內部的堆疊順序</p>
+                    <div class="relative p-6 bg-gray-100 rounded-lg border-2 border-dashed border-gray-300 min-h-[200px]">
+                        <!-- isolate 元素 -->
+                        <div class="isolate bg-blue-500 text-white p-4 rounded relative z-0">
+                            <p class="font-semibold">isolate 元素 (z-0)</p>
+                            <p class="text-sm mt-1">這個元素創建了新的堆疊上下文</p>
+                            <!-- isolate 內部的子元素 -->
+                            <div class="mt-2 bg-blue-700 text-white p-2 rounded text-xs relative z-50">
+                                內部子元素 (z-50) - 只在 isolate 上下文內有效
+                            </div>
+                        </div>
+                        <!-- 外部元素，嘗試用高 z-index 覆蓋 -->
+                        <div class="bg-green-500 text-white p-4 rounded -mt-12 ml-8 relative z-50">
+                            <p class="font-semibold">外部 z-50 元素</p>
+                            <p class="text-sm mt-1">⚠️ 即使 z-index 很高，也無法進入 isolate 的堆疊上下文</p>
+                        </div>
+                    </div>
+                    <code class="block mt-2 text-sm bg-gray-100 p-2 rounded">isolate</code>
+                    <p class="text-sm text-gray-600 mt-2">💡 isolate 元素形成獨立的「沙盒」，外部 z-index 無法影響內部</p>
+                </div>
+
+                <!-- isolation-auto -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-2">isolation-auto - 使用預設堆疊行為</h3>
+                    <p class="text-gray-600 mb-3">不創建新的堆疊上下文，z-index 可以正常影響堆疊順序</p>
+                    <div class="relative p-6 bg-gray-100 rounded-lg border-2 border-dashed border-gray-300 min-h-[200px]">
+                        <!-- isolation-auto 元素 -->
+                        <div class="isolation-auto bg-purple-500 text-white p-4 rounded relative z-0">
+                            <p class="font-semibold">isolation-auto 元素 (z-0)</p>
+                            <p class="text-sm mt-1">使用預設的堆疊行為，不創建新上下文</p>
+                            <!-- isolation-auto 內部的子元素 -->
+                            <div class="mt-2 bg-purple-700 text-white p-2 rounded text-xs relative z-50">
+                                內部子元素 (z-50) - 但外部 z-index 仍可影響
+                            </div>
+                        </div>
+                        <!-- 外部元素，用高 z-index 可以覆蓋 -->
+                        <div class="bg-pink-500 text-white p-4 rounded -mt-12 ml-8 relative z-50">
+                            <p class="font-semibold">外部 z-50 元素</p>
+                            <p class="text-sm mt-1">✅ z-index 可以正常影響堆疊順序，會覆蓋 z-0 的元素</p>
+                        </div>
+                    </div>
+                    <code class="block mt-2 text-sm bg-gray-100 p-2 rounded">isolation-auto</code>
+                    <p class="text-sm text-gray-600 mt-2">💡 isolation-auto 元素參與父級的堆疊上下文，z-index 正常運作</p>
+                </div>
+
+                <!-- 對比說明 -->
+                <div class="bg-yellow-50 border-l-4 border-yellow-500 p-4 rounded">
+                    <h4 class="font-semibold text-yellow-800 mb-2">🔍 關鍵差異對比</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-yellow-800">
+                        <div>
+                            <p class="font-semibold mb-1">isolate：</p>
+                            <ul class="list-disc list-inside space-y-1">
+                                <li>創建新的堆疊上下文</li>
+                                <li>外部 z-index 無法影響內部</li>
+                                <li>內部 z-index 只在內部有效</li>
+                                <li>適合：Modal、Dropdown、Tooltip</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <p class="font-semibold mb-1">isolation-auto：</p>
+                            <ul class="list-disc list-inside space-y-1">
+                                <li>不創建新的堆疊上下文</li>
+                                <li>z-index 正常運作</li>
+                                <li>參與父級的堆疊順序</li>
+                                <li>適合：一般元素（預設行為）</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 實際應用：Modal 對話框 -->
+        <section class="bg-white rounded-lg shadow-md p-6">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">實際應用：Modal 對話框</h2>
+            <p class="text-gray-600 mb-4">使用 <code class="bg-gray-100 px-2 py-1 rounded">isolate</code> 確保 modal 及其內容的層疊順序獨立</p>
+            <div class="space-y-4">
+                <div class="relative isolate bg-white border-2 border-gray-300 rounded-lg shadow-xl p-6 max-w-md mx-auto">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-bold">Modal 標題</h3>
+                        <button class="text-gray-400 hover:text-gray-600">✕</button>
+                    </div>
+                    <p class="text-gray-600 mb-4">這是一個 modal 對話框，使用 isolate 確保其堆疊上下文獨立。</p>
+                    <div class="flex gap-2">
+                        <button class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">確認</button>
+                        <button class="bg-gray-200 text-gray-700 px-4 py-2 rounded hover:bg-gray-300">取消</button>
+                    </div>
+                    <div class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold z-50">
+                        !
+                    </div>
+                </div>
+                <code class="block text-sm bg-gray-100 p-2 rounded">isolate（在 modal 容器上）</code>
+            </div>
+        </section>
+
+        <!-- 實際應用：Dropdown 選單 -->
+        <section class="bg-white rounded-lg shadow-md p-6">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">實際應用：Dropdown 選單</h2>
+            <p class="text-gray-600 mb-4">確保 dropdown 選單不會被其他元素的 z-index 影響</p>
+            <div class="space-y-4">
+                <div class="relative isolate inline-block">
+                    <button class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 flex items-center gap-2">
+                        選單
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div class="absolute top-full mt-2 bg-white border border-gray-200 rounded-lg shadow-lg w-48 z-50">
+                        <a href="#" class="block px-4 py-2 hover:bg-gray-100">選項 1</a>
+                        <a href="#" class="block px-4 py-2 hover:bg-gray-100">選項 2</a>
+                        <a href="#" class="block px-4 py-2 hover:bg-gray-100">選項 3</a>
+                        <div class="border-t border-gray-200">
+                            <a href="#" class="block px-4 py-2 hover:bg-gray-100 text-red-600">刪除</a>
+                        </div>
+                    </div>
+                </div>
+                <code class="block text-sm bg-gray-100 p-2 rounded">isolate（在 dropdown 容器上）</code>
+            </div>
+        </section>
+
+        <!-- 實際應用：Tooltip -->
+        <section class="bg-white rounded-lg shadow-md p-6">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">實際應用：Tooltip</h2>
+            <p class="text-gray-600 mb-4">確保 tooltip 始終顯示在最上層</p>
+            <div class="space-y-6">
+                <div class="relative isolate inline-block">
+                    <button class="bg-gray-200 text-gray-700 px-4 py-2 rounded hover:bg-gray-300">
+                        懸停查看 tooltip
+                    </button>
+                    <div class="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 bg-gray-900 text-white text-sm px-3 py-2 rounded whitespace-nowrap z-50">
+                        <div class="absolute top-full left-1/2 transform -translate-x-1/2 -mt-1">
+                            <div class="border-4 border-transparent border-t-gray-900"></div>
+                        </div>
+                        這是一個 tooltip
+                    </div>
+                </div>
+                <code class="block text-sm bg-gray-100 p-2 rounded">isolate（在 tooltip 容器上）</code>
+            </div>
+        </section>
+
+        <!-- 與 z-index 的關係 -->
+        <section class="bg-white rounded-lg shadow-md p-6">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">與 z-index 的關係</h2>
+            <p class="text-gray-600 mb-4">理解 isolation 如何影響 z-index 的行為</p>
+            <div class="space-y-8">
+                <!-- isolation-auto 的情況 -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-2">isolation-auto（預設行為）</h3>
+                    <p class="text-sm text-gray-600 mb-3">z-index 正常運作，較大的值會覆蓋較小的值</p>
+                    <div class="relative p-6 bg-gray-100 rounded-lg border-2 border-dashed border-gray-300 min-h-[150px]">
+                        <div class="isolation-auto bg-blue-500 text-white p-4 rounded relative z-10">
+                            <p class="font-semibold">isolation-auto + z-10</p>
+                            <p class="text-xs mt-1">不創建新上下文，參與父級堆疊</p>
+                        </div>
+                        <div class="bg-green-500 text-white p-4 rounded -mt-8 ml-8 relative z-20">
+                            <p class="font-semibold">外部 z-20 元素</p>
+                            <p class="text-xs mt-1">✅ 正常覆蓋 z-10 元素</p>
+                        </div>
+                    </div>
+                    <code class="block mt-2 text-sm bg-gray-100 p-2 rounded">isolation-auto</code>
+                    <p class="text-sm text-gray-600 mt-2">z-index 值較大的元素會覆蓋較小的元素（標準 CSS 行為）</p>
+                </div>
+
+                <!-- isolate 的情況 -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-2">isolate（創建新堆疊上下文）</h3>
+                    <p class="text-sm text-gray-600 mb-3">isolate 元素形成獨立的堆疊上下文，外部 z-index 無法影響</p>
+                    <div class="relative p-6 bg-gray-100 rounded-lg border-2 border-dashed border-gray-300 min-h-[150px]">
+                        <div class="isolate bg-blue-500 text-white p-4 rounded relative z-10">
+                            <p class="font-semibold">isolate + z-10</p>
+                            <p class="text-xs mt-1">⚠️ 創建了新的堆疊上下文</p>
+                            <div class="mt-2 bg-blue-700 text-white p-2 rounded text-xs relative z-0">
+                                內部子元素 z-0（在 isolate 上下文內）
+                            </div>
+                        </div>
+                        <div class="bg-green-500 text-white p-4 rounded -mt-12 ml-8 relative z-50">
+                            <p class="font-semibold">外部 z-50 元素</p>
+                            <p class="text-xs mt-1">❌ 即使 z-index 很高，也無法進入 isolate 的上下文</p>
+                        </div>
+                    </div>
+                    <code class="block mt-2 text-sm bg-gray-100 p-2 rounded">isolate</code>
+                    <p class="text-sm text-gray-600 mt-2">isolate 元素創建了獨立的堆疊上下文，外部元素的 z-index 無法影響內部</p>
+                </div>
+
+                <!-- 對比表格 -->
+                <div class="bg-gray-50 rounded-lg p-4 border border-gray-200">
+                    <h4 class="font-semibold text-gray-800 mb-3">📊 行為對比表</h4>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead>
+                                <tr class="border-b border-gray-300">
+                                    <th class="text-left p-2">情況</th>
+                                    <th class="text-left p-2">堆疊上下文</th>
+                                    <th class="text-left p-2">外部 z-index 影響</th>
+                                    <th class="text-left p-2">適用場景</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b border-gray-200">
+                                    <td class="p-2"><code class="bg-white px-2 py-1 rounded">isolation-auto</code></td>
+                                    <td class="p-2">❌ 不創建</td>
+                                    <td class="p-2">✅ 可以影響</td>
+                                    <td class="p-2">一般元素（預設）</td>
+                                </tr>
+                                <tr class="border-b border-gray-200">
+                                    <td class="p-2"><code class="bg-white px-2 py-1 rounded">isolate</code></td>
+                                    <td class="p-2">✅ 創建新的</td>
+                                    <td class="p-2">❌ 無法影響</td>
+                                    <td class="p-2">Modal、Dropdown、Tooltip</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 響應式設計 -->
+        <section class="bg-white rounded-lg shadow-md p-6">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">響應式設計</h2>
+            <p class="text-gray-600 mb-4">在不同螢幕尺寸下使用不同的 isolation 設定</p>
+            <div class="space-y-4">
+                <div>
+                    <h3 class="text-lg font-semibold mb-2">手機使用 isolate，桌面使用 isolation-auto</h3>
+                    <div class="isolate md:isolation-auto bg-indigo-500 text-white p-4 rounded">
+                        <p class="font-semibold">響應式 isolation</p>
+                        <p class="text-sm mt-1">手機：isolate，桌面：isolation-auto</p>
+                    </div>
+                    <code class="block mt-2 text-sm bg-gray-100 p-2 rounded">isolate md:isolation-auto</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- 重點整理 -->
+        <section class="bg-blue-50 rounded-lg shadow-md p-6">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">重點整理</h2>
+            <ul class="space-y-2 text-gray-700">
+                <li class="flex items-start">
+                    <span class="text-blue-500 mr-2">•</span>
+                    <span><strong>基本類別：</strong> <code class="bg-white px-2 py-1 rounded">isolate</code>（創建新的堆疊上下文）、<code class="bg-white px-2 py-1 rounded">isolation-auto</code>（使用預設行為）</span>
+                </li>
+                <li class="flex items-start">
+                    <span class="text-blue-500 mr-2">•</span>
+                    <span><strong>主要用途：</strong> 控制元素的堆疊上下文，避免 z-index 衝突</span>
+                </li>
+                <li class="flex items-start">
+                    <span class="text-blue-500 mr-2">•</span>
+                    <span><strong>適用場景：</strong> Modal 對話框、Dropdown 選單、Tooltip、需要獨立層疊順序的組件</span>
+                </li>
+                <li class="flex items-start">
+                    <span class="text-blue-500 mr-2">•</span>
+                    <span><strong>與 z-index 的關係：</strong> <code class="bg-white px-2 py-1 rounded">isolate</code> 會創建新的堆疊上下文，該元素及其子元素的 z-index 只在此上下文內有效</span>
+                </li>
+                <li class="flex items-start">
+                    <span class="text-blue-500 mr-2">•</span>
+                    <span><strong>響應式：</strong> 可以使用 breakpoint 前綴，例如 <code class="bg-white px-2 py-1 rounded">md:isolate</code>、<code class="bg-white px-2 py-1 rounded">lg:isolation-auto</code></span>
+                </li>
+                <li class="flex items-start">
+                    <span class="text-blue-500 mr-2">•</span>
+                    <span><strong>注意事項：</strong> 過度使用 <code class="bg-white px-2 py-1 rounded">isolate</code> 可能會導致意外的層疊行為，應在需要時才使用</span>
+                </li>
+            </ul>
+        </section>
+    </div>
+</body>
+</html>
